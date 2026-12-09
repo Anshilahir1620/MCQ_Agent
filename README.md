@@ -103,7 +103,7 @@ Activate the environment:
 .venv\Scripts\Activate.ps1
 ```
 
-** macOS / Linux**
+**macOS / Linux**
 ```bash
 source .venv/bin/activate
 ```
@@ -195,6 +195,7 @@ MCQ_Agent/
 - Quiz sessions are stored in the backend process memory; restarting the backend or using multiple independent instances can affect session availability.
 - External AI and vector database services require valid API keys and may enforce their own quotas and rate limits.
 - The portfolio assistant uses a separate Gemini API key and a knowledge file configured in the deployment environment.
+- The portfolio assistant currently loads its knowledge file from the absolute path `/etc/secrets/knowledge.json` during backend startup. A local run must provide that file at the configured path or update the path handling in `Agent/assistant.py`.
 
 ## Author
 
